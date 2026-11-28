@@ -5,7 +5,7 @@ description = "GitHub Action that keeps files that do not belong out of pull req
 requires-python = ">=3.12"
 dependencies = [
   "pathspec==1.1.1",
-  "pyyaml==6.0.3",
+  "pyyaml==6.0.4",
   "unidiff==1.0.1",
 ]
 
