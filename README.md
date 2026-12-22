@@ -54,6 +54,14 @@ Pin to a commit SHA with the version in a comment (`uses: mariocesar/pr-hygiene@
 and Dependabot will keep both current. `PR_DRAFT_TOKEN` is optional, see
 [Converting to draft](#converting-to-draft).
 
+On a public repository you also need an Actions policy. GitHub blocks `pull_request_target` there
+by default since December 2, 2026, and the run ends with "Startup failure" before the action
+starts. In Settings > Actions > Policies, create one that targets only
+`.github/workflows/pr-hygiene.yml` and allows the `pull_request_target` and `workflow_dispatch`
+events. [Security](#security) explains why that event is safe here, and
+[GitHub's guide](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+covers the default block.
+
 If you'd rather see what it does before it does anything, run the workflow from the Actions tab
 with a pull request number and `dry_run` ticked. The findings show up in the job log and as a
 failed check, and the pull request itself isn't touched.
